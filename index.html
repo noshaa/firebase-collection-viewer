@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome To SMP Parking</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="hero-image-wrap">
+        <img
+          class="hero-image"
+          src="./parking-hero.svg"
+          alt="SMP Parking"
+        />
+      </div>
+      <p class="subtitle">
+       Please see your ticket.
+      </p>
+
+      <section class="panel controls">
+        <div class="field-group">
+          <label for="fieldInput">Ticket Number:</label>
+          <input
+            id="fieldInput"
+            type="text"
+            placeholder="XXXXXX-XXX"
+          />
+        </div>
+        <div class="field-group">
+          <label for="searchInput">LP Number:</label>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="XXXXXX"
+          />
+        </div>
+        <button id="loadButton" type="button">Load Data</button>
+      </section>
+
+      <section class="panel">
+        <div id="status" class="status">Ready</div>
+        <div id="results" class="results"></div>
+        <div class="pay-now-wrap">
+          <button id="payNowButton" type="button" hidden>Pay Now</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js?v=2"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 48" role="img" aria-label="Google Pay">
+  <rect x="1" y="1" width="94" height="46" rx="23" fill="#ffffff" stroke="#8c939c" stroke-width="2"/>
+  <text x="14" y="31" font-family="Arial, sans-serif" font-size="22" font-weight="700">
+    <tspan fill="#4285F4">G</tspan><tspan fill="#5f6368">Pay</tspan>
+  </text>
+</svg>

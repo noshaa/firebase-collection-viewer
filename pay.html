@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pay or Appeal a Violation</title>
+    <link rel="stylesheet" href="./pay.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <h1>PAY OR APPEAL A VIOLATION</h1>
+    </header>
+
+    <main class="pay-page">
+      <p class="support-text">
+        Should you have any questions regarding your violation, please contact customer support.
+      </p>
+
+      <h2 class="section-title">Violation Summary</h2>
+
+      <section class="summary-card">
+        <div class="summary-left">
+          <img id="summaryImage" class="summary-image" alt="Violation Picture" hidden />
+          <p><strong>Violation #:</strong> <span id="summaryViolationNumber">-</span></p>
+        </div>
+        <div class="summary-right" id="summaryDetails">
+          <p>Date Issued: -</p>
+          <p>License Plate Number: -</p>
+          <p>Location: -</p>
+          <p>Violation Reason: -</p>
+          <p>Violation Fee: -</p>
+          <p>Overdue Fee 2nd Notice: -</p>
+          <p>Overdue Fee 3rd Notice: -</p>
+          <p>Sales Tax: -</p>
+          <p><strong>Total: -</strong></p>
+          <p>Violation Status: -</p>
+        </div>
+      </section>
+
+      <section class="linked-violations">
+        <h3>Found Plate Linked Violations</h3>
+        <p class="subheading">Please Select Violations to Pay</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Select All</th>
+                <th>Ticket #</th>
+                <th>Plate #</th>
+                <th>Amount Due</th>
+                <th>Reason</th>
+                <th>Issued</th>
+              </tr>
+            </thead>
+            <tbody id="violationsTableBody">
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <h2 class="section-title">Select Payment Type</h2>
+
+      <section class="payment-card">
+        <label for="emailInput">Email</label>
+        <input
+          id="emailInput"
+          type="email"
+          placeholder="email - optional, we will send you a receipt"
+        />
+
+        <p class="pay-label">Choose a way to pay</p>
+        <div class="payment-methods">
+          <button class="method" id="cardMethodButton" type="button">
+            <span class="pay-icon card-icon" aria-hidden="true"></span>
+            Card
+          </button>
+          <button class="method" id="googleMethodButton" type="button">
+            <span class="pay-icon" aria-hidden="true">
+              <img src="./icons/gpay.svg" alt="" />
+            </span>
+            Google Pay
+          </button>
+          <button class="method" id="appleMethodButton" type="button">
+            <span class="pay-icon" aria-hidden="true">
+              <img src="./icons/applepay.svg" alt="" />
+            </span>
+            Apple Pay
+          </button>
+          <button class="method" id="paypalMethodButton" type="button">
+            <span class="pay-icon" aria-hidden="true">
+              <img src="./icons/paypal.svg" alt="" />
+            </span>
+            PayPal
+          </button>
+        </div>
+
+        <section id="cardDetails" class="card-details" hidden>
+          <form id="cardPaymentForm" autocomplete="on">
+          <div class="card-details-header">
+            <div class="card-title">
+              <span class="card-title-icon" aria-hidden="true"></span>
+              Pay with card
+            </div>
+            <div class="card-brands" aria-label="Supported card brands">
+              <span class="brand visa">VISA</span>
+              <span class="brand mc">mastercard</span>
+              <span class="brand up">UnionPay</span>
+              <span class="brand amex">AMEX</span>
+              <span class="brand jcb">JCB</span>
+              <span class="brand discover">DISCOVER</span>
+            </div>
+          </div>
+
+          <label for="cardNumber">Card Number</label>
+          <div class="input-error-wrap card-number-wrap">
+            <input
+              id="cardNumber"
+              type="text"
+              name="cc-number"
+              autocomplete="cc-number"
+              inputmode="numeric"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder=".... .... .... ...."
+            />
+            <img
+              id="cardFieldBrandIcon"
+              class="card-field-brand-icon"
+              src="./icons/cards/card-generic.svg"
+              alt="Card brand"
+            />
+          </div>
+          <p id="cardNumberValidationMessage" class="card-validation-message" hidden>
+            This card number is not valid
+          </p>
+
+          <div class="card-row">
+            <div>
+              <label for="expiryDate">Expiration Date (MM/YY)</label>
+              <input
+                id="expiryDate"
+                type="text"
+                name="cc-exp"
+                autocomplete="cc-exp"
+                inputmode="numeric"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="MM/YY"
+              />
+            </div>
+            <div>
+              <label for="cvv">CVV (3 digits)</label>
+              <input
+                id="cvv"
+                type="text"
+                name="cc-csc"
+                autocomplete="cc-csc"
+                inputmode="numeric"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="..."
+              />
+            </div>
+          </div>
+          <div class="switch-payment">Choose another way to pay</div>
+          </form>
+        </section>
+
+        <section id="googlePayDetails" class="card-details" hidden>
+          <div class="card-details-header">
+            <div class="card-title">
+              <span class="pay-icon" aria-hidden="true">
+                <img src="./icons/gpay.svg" alt="" />
+              </span>
+              Google Pay
+            </div>
+          </div>
+
+          <div class="gpay-action-wrap">
+            <button id="googlePayActionButton" class="gpay-action-btn" type="button">
+              <span class="gpay-g" aria-hidden="true">
+                <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+              </span>
+              <span>Pay</span>
+            </button>
+          </div>
+
+          <div class="switch-payment" id="googleSwitchPayment">Choose another way to pay</div>
+        </section>
+
+        <section id="applePayDetails" class="card-details" hidden>
+          <div class="card-details-header">
+            <div class="card-title">
+              <span class="pay-icon" aria-hidden="true">
+                <img src="./icons/applepay.svg" alt="" />
+              </span>
+              Apple Pay
+            </div>
+          </div>
+
+          <div class="gpay-action-wrap">
+            <button id="applePayActionButton" class="gpay-action-btn apple-action-btn" type="button">
+              <span class="apple-logo" aria-hidden="true">Apple</span>
+              <span>Pay</span>
+            </button>
+          </div>
+
+          <div class="switch-payment" id="appleSwitchPayment">Choose another way to pay</div>
+        </section>
+
+        <section id="paypalDetails" class="card-details" hidden>
+          <div class="card-details-header">
+            <div class="card-title">
+              <span class="pay-icon" aria-hidden="true">
+                <img src="./icons/paypal.svg" alt="" />
+              </span>
+              PayPal
+            </div>
+          </div>
+
+          <div class="gpay-action-wrap">
+            <button class="paypal-action-btn" type="button">
+              <span class="paypal-left">PayPal</span>
+              <span class="paypal-right">Checkout</span>
+            </button>
+          </div>
+          <p class="paypal-note">The safer, easier way to pay</p>
+
+          <div class="switch-payment" id="paypalSwitchPayment">Choose another way to pay</div>
+        </section>
+
+        <p id="walletActionMessage" class="wallet-action-message" hidden></p>
+
+        <button id="confirmPaymentButton" class="confirm-btn" type="button">CLICK TO CONFIRM PAYMENT</button>
+      </section>
+    </main>
+
+    <footer class="terms-bar">View our Terms</footer>
+    <script src="./pay.js?v=5"></script>
+  </body>
+</html>
